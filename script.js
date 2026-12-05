@@ -5,19 +5,19 @@ let currentFolder = null;
 async function chooseFolder() {
   currentFolder = await window.showDirectoryPicker();
 
-  videoFiles = [];
+  videoFiles = [];    
 
   for await (const entry of currentFolder.values()) {
-    if (
-      entry.kind === "file" &&
+    if ( 
+      entry.kind === "file" && 
       /\.(mp4|webm|mkv|mov|avi)$/i.test(entry.name)
     ) {
-      const file = await entry.getFile();
-      file.url = URL.createObjectURL(file);
+      const file = await entry.getFile();  
+      file.url = URL.createObjectURL(file); 
       videoFiles.push(file);
-    }
+    } 
   }
-
+  
   videoFiles.sort((a, b) => a.name.localeCompare(b.name));
 
   index = 0;
