@@ -133,7 +133,7 @@ video {
 .bottom-bar {
 
     flex-shrink: 0;
-    height: 150px;
+    height: 190px;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -155,9 +155,17 @@ video {
   margin: 0;
   scrollbar-width: thin;
   scrollbar-color: #7895aa transparent;
+  position: relative;
+  perspective: 900px;
+  transform-style: preserve-3d;
+  overflow-x: hidden;
+  overflow-y: visible;
 }
 #playlist li {
   flex: 0 0 155px;
+  position: relative;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
   height: 135px;
   display: flex;
   flex-direction: column;
@@ -214,4 +222,63 @@ video {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+#playlist {
+  position: relative;
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+#playlist li {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 155px;
+  height: 120px;
+  margin: 0;
+  flex: none;
+  transition: transform 0.45s ease, opacity 0.45s ease;
+  transform-style: preserve-3d;
+}
+.queue {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  flex:1;
+  min-height: 0;
+
+}
+.queue-button {
+  flex: 0 0 42px;
+  height:42px;
+  border-radius: 42px;
+  border:1px solid rgba(210,245,255,0.25);
+  background: rgba(210,240,255,0.25);
+  color: #edf7ff;
+  font-size: 20px;
+  cursor: pointer;
+  backdrop-filter: blur(15px);
+  transition: 0.25s ease;
+
+} 
+
+.queue-button:hover {
+   background: rgba(180, 220, 255, 0.2);
+    border-color: rgba(210, 240, 255, 0.55);
+    transform: scale(1.08);
+}
+#playlist {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 125px;
+    overflow: hidden;
+    perspective: 900px;
+    transform-style: preserve-3d;
 }

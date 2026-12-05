@@ -23,11 +23,16 @@
     </div>
   </div>
 
-  <!-- Sidebar --> 
-  <div class="sidebar">
-    <button id="pickFolder">Choose Video Folder</button> 
-    <ul id="playlist"></ul> 
-  </div>
+  <!-- Bottom Bar now --> 
+  <div class="bottom-bar">
+    <button id="pickFolder">Choose Video Folder</button>
+
+    <div class="queue">
+        <button class="queue-button" onclick="prev()">❮</button>
+        <div id="playlist"></div>
+        <button class="queue-button" onclick="next()">❯</button>
+    </div>
+</div>
  
 </div> 
 <script src="https://cdn.jsdelivr.net/npm/jsmediatags@3.9.7/dist/jsmediatags.min.js"></script>
