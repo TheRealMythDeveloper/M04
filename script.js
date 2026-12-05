@@ -34,6 +34,28 @@ function playVideo() {
   updateActive();
 }
 
+async function getEmbeddedThumbnail(file) {
+if (!file.name.toLowerCase().endsWith(".mp4")) return null;
+return new Promise(resolve => {
+jsmediatags.read(file,{
+  onSuccess: result => {
+    const picture = result.tags.picture;
+    if(!picture) {
+      resolve(null);
+      return;
+    }
+    const bytes = new Uint8Array(picture.data);
+    const blob = new Blob([bytes], {
+      type: picture.format
+    });
+    resolve(URL.createObjectURL(blob));
+  },
+  onError:() => resolve(null)
+});
+});
+}
+
+
 function makeThumbnail(file){
   return new Promise(resolve => {
     const video = document.createElement("video");
@@ -78,7 +100,13 @@ video.addEventListener("error", ()=> resolve(null), {once:true});
 async function renderPlaylist() {
   playlist.innerHTML = "";
 const thumbnails = await Promise.all(
-  videoFiles.map(file => makeThumbnail(file))
+  videoFiles.map(async file => {
+    const embedded = await getEmbeddedThumbnail(file);
+  if (embedded) {
+    return embedded;
+  }
+  return await makeThumbnail(file);
+  })
 );
 
   videoFiles.forEach((file, i) => {
