@@ -4,9 +4,7 @@
   <meta charset="UTF-8">
   <title>My Video Player</title>
 
-  <style>
-
-  </style>
+ <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -14,23 +12,23 @@
 <div class="container">
 
   <!-- Video Section -->
-  <div class="video-area">
+  <div class="video-area"> 
     <div class="player">
     <video id="videoPlayer" controls></video>
 </div>
     <div class="controls">
-      <button onclick="prev()">⏮ Prev</button>
-      <button onclick="next()">⏭ Next</button>
-      <button onclick="shuffle()">🔀 Shuffle</button>
+      <button onclick="prev()">Prev</button>
+      <button onclick="next()">Next</button>
+      <button onclick="shuffle()">Shuffle</button>
     </div>
   </div>
 
-  <!-- Sidebar -->
+  <!-- Sidebar --> 
   <div class="sidebar">
-    <button id="pickFolder">📂 Choose Video Folder</button>
-    <ul id="playlist"></ul>
+    <button id="pickFolder">Choose Video Folder</button> 
+    <ul id="playlist"></ul> 
   </div>
-
+ 
 </div> 
 
 <script src="script.js"></script>

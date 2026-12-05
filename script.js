@@ -5,7 +5,7 @@ let currentFolder = null;
 async function chooseFolder() {
   currentFolder = await window.showDirectoryPicker();
 
-  videoFiles = [];    
+  videoFiles = [];     
 
   for await (const entry of currentFolder.values()) {
     if ( 
@@ -19,8 +19,8 @@ async function chooseFolder() {
   }
   
   videoFiles.sort((a, b) => a.name.localeCompare(b.name));
-
-  index = 0;
+ 
+  index = 0; 
   renderPlaylist();
   playVideo();
 }
@@ -34,23 +34,85 @@ function playVideo() {
   updateActive();
 }
 
-function renderPlaylist() {
+function makeThumbnail(file){
+  return new Promise(resolve => {
+    const video = document.createElement("video");
+    video.src = file.url;
+    video.muted =true;
+    video.preload = "auto";
+
+    let finished = false;
+
+    function capture() {
+      if (finished) return;
+      finished = true;
+      const canvas = document.createElement("canvas");
+      canvas.width = 640;
+    canvas.height = 360;
+    const ctx = canvas.getContext("2d");
+    const scale = Math.max(
+      640/video.videoWidth,
+      360/video.videoHeight
+    );
+    const width = video.videoWidth * scale;
+    const height = video.videoHeight * scale;
+
+     ctx.drawImage(video, (640 - width) / 2, (360 - height) / 2, width, height);
+    resolve(canvas.toDataURL("image/jpeg",0.86));
+    video.removeAttribute("src"
+    );
+    video.load();
+
+    }
+video.addEventListener("loadedmetadata", () => {
+            video.currentTime = video.duration * 0.1;
+        }, { once: true });
+
+
+video.addEventListener("seeked", capture, {once: true});
+video.addEventListener("error", ()=> resolve(null), {once:true}); 
+});
+}
+
+
+async function renderPlaylist() {
   playlist.innerHTML = "";
+const thumbnails = await Promise.all(
+  videoFiles.map(file => makeThumbnail(file))
+);
 
   videoFiles.forEach((file, i) => {
     const li = document.createElement("li");
+    li.className ="carousel-item";
+    if (thumbnails[i]) {
+      const img = document.createElement("img");
+      img.src = thumbnails[i];
+      img.className = "video-thumbnail";
+      li.appendChild(img);
+    }
+    const name = document.createElement("span");
+    name.textContent = file.name;
+    li.appendChild(name);
 
-    li.textContent = file.name;
+
+   
 
     li.onclick = () => {
       index = i;
       playVideo();
     };
-
+ 
     playlist.appendChild(li);
-  });
+  }); 
+  updateActive();
 }
 
+function updateActive() {
+  const items = playlist.querySelectorAll("li");
+  items.forEach((item, i)=> {
+    item.classList.toggle("active", i === index);
+  });
+}
 function next() {
   index = (index + 1) % videoFiles.length;
   playVideo();
