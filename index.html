@@ -13,17 +13,25 @@
 
   <!-- Video Section -->
   <div class="video-area"> 
+    <canvas id="visualizer"></canvas>
+    <div class="player-row">
+    <div class="volume-control">
+        <span>VOLUME</span>
+        <input id="volumeSlider" type="range" min="0" max="100" value="100">
+    </div>
+
     <div class="player">
-    <video id="videoPlayer" controls></video>
+        <video id="videoPlayer" controls></video>
+    </div>
 </div>
     <div class="controls">
       <button onclick="prev()">Prev</button>
       <button onclick="next()">Next</button>
-      <button onclick="shuffle()">Shuffle</button>
+      <button id="shuffleToggle" onclick="toggleShuffle()">Shuffle: OFF</button>
     </div>
   </div>
 
-  <!-- Bottom Bar now --> 
+  <!-- Bottom Bar now -->  
   <div class="bottom-bar">
     <button id="pickFolder">Choose Video Folder</button>
 

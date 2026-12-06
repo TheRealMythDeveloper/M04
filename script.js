@@ -1,6 +1,8 @@
 let videoFiles = [];
 let index = 0;
 let currentFolder = null;
+let originalVideoFiles = [];
+let shuffleEnabled = false;
 
 async function chooseFolder() {
   currentFolder = await window.showDirectoryPicker();
@@ -19,7 +21,9 @@ async function chooseFolder() {
   }
   
   videoFiles.sort((a, b) => a.name.localeCompare(b.name));
- 
+ originalVideoFiles = [...videoFiles];
+shuffleEnabled = false;
+document.getElementById("shuffleToggle").textContent = "Shuffle: OFF";
   index = 0; 
   renderPlaylist();
   playVideo();
@@ -111,7 +115,8 @@ const thumbnails = await Promise.all(
 
   videoFiles.forEach((file, i) => {
     const li = document.createElement("li");
-    li.className ="carousel-item";
+    li.className = "carousel-item";
+    li.videoFile = file;
     if (thumbnails[i]) {
       const img = document.createElement("img");
       img.src = thumbnails[i];
@@ -146,20 +151,20 @@ if (offset < -count / 2) offset += count;
     const distance = Math.abs(offset); 
 
     if (distance > 3) {
-      item.style.opacity = "0";
+      item.style.opacity = "0"; 
       item.style.pointerEvents = "none";
       return;
     }
     const x = offset * 145;
-    const rotation = offset * -32;
+    
     const scale = offset === 0 ? 1 : 0.78;
      const z = offset === 0 ? 120 : -distance * 80;
     
-    item.classList.toggle("active", offset === 0);
+    item.classList.toggle("active", offset === 0); 
     item.style.opacity = String(1 - distance * 0.18);
     item.style.pointerEvents = "auto";
     item.style.zIndex = String(100-distance);
-    item.style.transform = `translate(-50%, -50%) translateX(${x}px) translateZ(${z}px) rotateY(${rotation}deg) scale(${scale})`;
+    item.style.transform = `translate(-50%, -50%) translateX(${x}px) translateZ(${z}px)  scale(${scale})`;
   });
 }
 
@@ -175,10 +180,143 @@ function prev() {
   playVideo();
 }
 
-function shuffle() {
-  index = Math.floor(Math.random() * videoFiles.length);
-  playVideo();
+
+function toggleShuffle() {
+    if (!videoFiles.length) return;
+    const currentFile = videoFiles[index];
+    shuffleEnabled = !shuffleEnabled;
+    if (shuffleEnabled) {
+        videoFiles = [...originalVideoFiles];
+
+        for (let i = videoFiles.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [videoFiles[i], videoFiles[j]] = [videoFiles[j], videoFiles[i]];
+        }
+    }else {
+        videoFiles = [...originalVideoFiles];
+    }
+
+    index = videoFiles.indexOf(currentFile);
+    const items = Array.from(playlist.children);
+    const itemByFile = new Map(items.map(item => [item.videoFile, item]));
+
+    videoFiles.forEach(file => {
+        const item = itemByFile.get(file);
+        if (item) playlist.appendChild(item);
+    });
+
+    document.getElementById("shuffleToggle").textContent =
+        shuffleEnabled ? "Shuffle: ON" : "Shuffle: OFF";
+    updateActive();
 }
 
 document.getElementById("pickFolder").addEventListener("click", chooseFolder);
 videoPlayer.addEventListener("ended", next);
+const volumeSlider = document.getElementById("volumeSlider");
+
+volumeSlider.addEventListener("input", () => {
+    videoPlayer.volume = volumeSlider.value / 100;
+});
+
+
+
+// hehe visualizer?
+const visulaizer = document.getElementById(visualizer);
+const visualCtx = visualizer.getContext("2d");
+let audioContext;
+let analyser;
+let audioData;
+let audioSource;
+function setupAudioVisualizer(){
+  if (audioContext) return;
+  const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+audioContext = new AudioContextClass();
+  analyser = audioContext.createAnalyser();
+  analyser.fftSize = 512;
+  analyser.smoothingTimeConstant = 0.82;
+  audioSource = audioContext.createMediaElementSource(videoPlayer);
+  audioSource.connect(analyser);
+  analyser.connect(audioContext.destination);
+  audioData = new Uint8Array(analyser.frequencyBinCount);
+}
+videoPlayer.addEventListener("play", async () => {
+  setupAudioVisualizer();
+  if (audioContext.state === "suspended") {
+    await audioContext.resume();
+  }
+});
+function resizeVisualizer() {
+  const ratio = window.devicePixelRatio || 1;
+  visualizer.width = window.innerWidth * ratio;
+  visualizer.height = window.innerHeight * ratio;
+  visualCtx.setTransform(ratio, 0,0,ratio,0,0);
+
+}
+window.addEventListener("resize", resizeVisualizer);
+resizeVisualizer();
+
+let fluidTime = 0;
+let orbPoints = 180;
+
+function drawFerrofluid() {
+    requestAnimationFrame(drawFerrofluid);
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    visualCtx.clearRect(0, 0, width, height);
+
+    if (analyser && audioData) {
+        analyser.getByteFrequencyData(audioData);
+    }
+    let bass = 0;
+    if (AudioData) {
+        for (let i = 0; i < 20; i++){
+            bass += audioData[i];
+        }
+        bass = bass / 20 / 255;
+    }
+    const playerBox = document.querySelector(".player").getBoundingClientRect();
+    const centerX = playerBox.left + playerBox.width / 2;
+    const centerY = playerBox.top + playerBox.height / 2;
+    const radius = Math.min(playerBox.width, playerBox.height) * 0.85;
+    const pulse = bass * 35 * videoPlayer.volume;
+    fluidTime += 0.015 + bass * 0.04;
+    visualCtx.beginPath();
+
+    for (let i = 0; i <= orbPoints; i++) {
+        const angle = (i / orbPoints) * Math.PI * 2;
+        const wave =
+            Math.sin(angle * 4 + fluidTime) * 8 +
+            Math.sin(angle * 7 - fluidTime * 1.4) * 5 +
+            Math.sin(angle * 11 + fluidTime * 0.7) * 3;
+        const audioWave =
+            Math.sin(angle * 5 + fluidTime * 2) * pulse;
+        const r = radius + wave + audioWave;
+        const x = centerX + Math.cos(angle) * r;
+        const y = centerY + Math.sin(angle) * r;
+
+        if (i === 0) {
+            visualCtx.moveTo(x, y);
+        } else {
+            visualCtx.lineTo(x, y);
+     }
+    }
+    visualCtx.closePath();
+    const gradient = visualCtx.createRadialGradient(
+        centerX - radius * 0.3,
+        centerY - radius * 0.35,
+        radius * 0.05,
+        centerX,
+        centerY,
+        radius * 1.2
+    );
+    gradient.addColorStop(0, "#b8f2ff");
+    gradient.addColorStop(0.25, "#55c5ed");
+    gradient.addColorStop(0.65, "#17618c");
+    gradient.addColorStop(1, "#061a35");
+    visualCtx.fillStyle = gradient;
+    visualCtx.shadowColor = "#39bfff";
+    visualCtx.shadowBlur = 45 + pulse;
+    visualCtx.fill();
+    visualCtx.shadowlur = 0;
+}
+drawFerrofluid();

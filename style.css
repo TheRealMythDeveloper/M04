@@ -202,7 +202,8 @@ padding: 4px 12px;
 .video-thumbnail {
   width: 100%;
   height: 100px;
-  object-fit: cover;
+  object-fit: contain;
+background: rgba(0, 0, 0, 0.2);
   border-radius: 10px;
   display: block;
 }
@@ -293,4 +294,150 @@ padding: 4px 12px;
     transform-style: preserve-3d;
     perspective: 1100px;
 perspective-origin: 50% 50%;
+}
+/*Figured out double line formatting*/
+#visualizer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.7;
+}
+.container {
+    position: relative;
+    z-index: 1;
+}
+.video-area {
+    position: relative;
+    z-index: 1;
+}
+.player-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    min-height: 0;
+}
+.player {
+    flex: 0 1 850px;
+    width: min(850px, calc(100% - 70px));
+}
+.volume-control {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 45px;
+    color: #dceaf5;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+.video-area {
+    position: relative;
+    z-index: 1;
+}
+.bottom-bar {
+    position: relative;
+    z-index: 2;
+}
+
+#pickFolder {
+    position: relative;
+    z-index: 3;
+}
+.volume-control {
+    position: relative;
+    width: 45px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.volume-control span {
+    color: #a9dcf5;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    opacity: 0.8;
+}
+
+
+/* Used AI to help with this slider*/
+#volumeSlider {
+    appearance: none;
+    -webkit-appearance: none;
+    writing-mode: vertical-lr;
+    direction: rtl;
+    width: 8px;
+    height: 155px;
+    background: linear-gradient(
+        to bottom,
+        #6ea1b1,
+        #4a9dce,
+        rgba(140, 210, 255, 0.12)
+    );
+    border-radius: 20px;
+    outline: none;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(85, 122, 145, 0.2);
+    transition: box-shadow 0.25s ease;
+}
+
+#volumeSlider::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: #98bfcf;
+    border: 2px solid #8edcff;
+    box-shadow:
+        0 0 8px #446777,
+        0 0 20px rgba(100, 195, 255, 0.8);
+    cursor: grab;
+}
+
+#volumeSlider::-moz-range-thumb {
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #4a6069;
+    border: 2px solid #8edcff;
+    box-shadow: 0 0 15px #608ea3;
+    cursor: grab;
+}
+
+#volumeSlider:hover {
+    box-shadow: 0 0 22px rgba(100, 195, 255, 0.55);
+}
+/*Alright back to my css*/
+/*...*/
+/*Ok so no matter what I do this is being stupid, great.*/
+#visualizer {
+    position:fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.85;
+}
+.video-area {
+    position: relative;
+    z-index: 1;
+}
+.player-row {
+    position: relative;
+    z-index: 2;
+}
+.player {
+    position: relative;
+    z-index: 2;
+    box-shadow:
+        0 0 25px rgba(60, 170, 230, 0.12),
+      0 15px 50px rgba(0, 0, 0, 0.3);
 }
