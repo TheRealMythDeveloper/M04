@@ -268,28 +268,39 @@ function drawFerrofluid() {
         analyser.getByteFrequencyData(audioData);
     }
     let bass = 0;
-    if (AudioData) {
-        for (let i = 0; i < 20; i++){
-            bass += audioData[i];
-        }
-        bass = bass / 20 / 255;
-    }
+let mids = 0;
+let treble = 0;
+if (audioData) {
+    for (let i = 0; i < 20; i++) bass += audioData[i];
+    for (let i = 20; i < 100; i++) mids += audioData[i];
+    for (let i = 100; i < 220; i++) treble += audioData[i];
+
+    bass = bass / 20 / 255;
+    mids = mids / 80 / 255;
+    treble = treble / 120 / 255;
+}
     const playerBox = document.querySelector(".player").getBoundingClientRect();
     const centerX = playerBox.left + playerBox.width / 2;
     const centerY = playerBox.top + playerBox.height / 2;
     const radius = Math.min(playerBox.width, playerBox.height) * 0.85;
-    const pulse = bass * 35 * videoPlayer.volume;
+    const volume = videoPlayer.volume;
+const pulse = bass * 100 * volume;
+const movement = mids * 45 * volume;
+const detail = treble * 25 * volume;
     fluidTime += 0.015 + bass * 0.04;
     visualCtx.beginPath();
 
     for (let i = 0; i <= orbPoints; i++) {
         const angle = (i / orbPoints) * Math.PI * 2;
-        const wave =
-            Math.sin(angle * 4 + fluidTime) * 8 +
-            Math.sin(angle * 7 - fluidTime * 1.4) * 5 +
-            Math.sin(angle * 11 + fluidTime * 0.7) * 3;
+       const wave =
+    Math.sin(angle * 3 + fluidTime) * 12 +
+    Math.sin(angle * 6 - fluidTime * 1.4) * 9 +
+    Math.sin(angle * 10 + fluidTime * 0.7) * 6;
+
         const audioWave =
-            Math.sin(angle * 5 + fluidTime * 2) * pulse;
+    Math.sin(angle * 4 + fluidTime * 2) * pulse +
+    Math.sin(angle * 9 - fluidTime * 3) * movement +
+    Math.sin(angle * 18 + fluidTime * 5) * detail;
         const r = radius + wave + audioWave;
         const x = centerX + Math.cos(angle) * r;
         const y = centerY + Math.sin(angle) * r;
@@ -317,6 +328,6 @@ function drawFerrofluid() {
     visualCtx.shadowColor = "#39bfff";
     visualCtx.shadowBlur = 45 + pulse;
     visualCtx.fill();
-    visualCtx.shadowlur = 0;
+    visualCtx.shadowBlur = 0;
 }
 drawFerrofluid();
