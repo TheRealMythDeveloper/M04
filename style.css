@@ -31,7 +31,6 @@ video {
 }
 
 
-
 .bottom-bar{
   flex-shrink: 0;
   height:150px;
@@ -42,6 +41,7 @@ video {
 }
  
   
+
 .container {
     display: flex;
     flex-direction: column;
@@ -85,6 +85,7 @@ video {
   justify-content: center;
   gap:14px;
   padding:18px;
+  margin-top: -50px;
 
 }
 .controls button {
@@ -121,8 +122,9 @@ video {
   cursor:pointer;
   backdrop-filter: blur(15px);
   transition: 0.25s ease;
-  margin-bottom:50px;
-  margin-top: -10px;
+ 
+  margin-top: -70px;
+  margin-bottom:20px;
 }
 #pickFolder:hover {
   background: rgba(180,220, 255, 0.2);
@@ -130,14 +132,15 @@ video {
   box-shadow: 0 0 18px rgba(120,195,255,0.12);
   transform: translateY(-2px);
 }
-.bottom-bar {
 
+.bottom-bar {
+margin: 0;
+padding: 4px 12px;
     flex-shrink: 0;
     height: 190px;
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    padding: 12px 18px;
+    gap: 6px;
     box-sizing: border-box;
     background: rgba(210, 230, 245, 0.055);
     border: 1px solid rgba(210, 235, 255, 0.13);
@@ -148,10 +151,11 @@ video {
   display: flex;
   align-items: center;
   gap: 14px;
+  
   overflow-x: auto;
   overflow-y: hidden;
   list-style: none;
-  padding: 8px;
+  padding: 50px;
   margin: 0;
   scrollbar-width: thin;
   scrollbar-color: #7895aa transparent;
@@ -248,37 +252,45 @@ video {
 .queue {
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
+  gap: 8px;
   width: 100%;
   flex:1;
+  margin: 0; 
   min-height: 0;
 
 }
 .queue-button {
   flex: 0 0 42px;
   height:42px;
-  border-radius: 42px;
+  border-radius: 42px; 
   border:1px solid rgba(210,245,255,0.25);
   background: rgba(210,240,255,0.25);
   color: #edf7ff;
   font-size: 20px;
   cursor: pointer;
   backdrop-filter: blur(15px);
-  transition: 0.25s ease;
-
+  transition: 0.25s ease; 
+ 
 } 
 
 .queue-button:hover {
    background: rgba(180, 220, 255, 0.2);
     border-color: rgba(210, 240, 255, 0.55);
-    transform: scale(1.08);
+    transform: scale(1.08); 
 }
 #playlist {
     position: relative;
+    display:block;
     flex: 1;
+    width:0;
     min-width: 0;
     height: 125px;
+    padding: 0;
+    margin:0;
     overflow: hidden;
     perspective: 900px;
     transform-style: preserve-3d;
+    perspective: 1100px;
+perspective-origin: 50% 50%;
 }

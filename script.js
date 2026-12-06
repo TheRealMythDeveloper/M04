@@ -107,7 +107,7 @@ const thumbnails = await Promise.all(
   }
   return await makeThumbnail(file);
   })
-);
+); 
 
   videoFiles.forEach((file, i) => {
     const li = document.createElement("li");
@@ -137,10 +137,34 @@ const thumbnails = await Promise.all(
 
 function updateActive() {
   const items = playlist.querySelectorAll("li");
+  const count = videoFiles.length;
+  
   items.forEach((item, i)=> {
-    item.classList.toggle("active", i === index);
+    let offset = i - index;
+    if (offset > count / 2) offset -= count;
+if (offset < -count / 2) offset += count;
+    const distance = Math.abs(offset); 
+
+    if (distance > 3) {
+      item.style.opacity = "0";
+      item.style.pointerEvents = "none";
+      return;
+    }
+    const x = offset * 145;
+    const rotation = offset * -32;
+    const scale = offset === 0 ? 1 : 0.78;
+     const z = offset === 0 ? 120 : -distance * 80;
+    
+    item.classList.toggle("active", offset === 0);
+    item.style.opacity = String(1 - distance * 0.18);
+    item.style.pointerEvents = "auto";
+    item.style.zIndex = String(100-distance);
+    item.style.transform = `translate(-50%, -50%) translateX(${x}px) translateZ(${z}px) rotateY(${rotation}deg) scale(${scale})`;
   });
 }
+
+
+
 function next() {
   index = (index + 1) % videoFiles.length;
   playVideo();
