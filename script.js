@@ -221,7 +221,7 @@ volumeSlider.addEventListener("input", () => {
 
 
 // hehe visualizer?
-const visulaizer = document.getElementById(visualizer);
+const visualizer = document.getElementById("visualizer");
 const visualCtx = visualizer.getContext("2d");
 let audioContext;
 let analyser;

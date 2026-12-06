@@ -1,3 +1,4 @@
+/*yes I broke down and had AI help fix this mess. Sorry. */
 body {
     font-family: Arial, sans-serif;
     text-align: center;
@@ -9,69 +10,68 @@ body {
     margin: 0;
     overflow: hidden;
 }
-video { 
-  margin: 20px 0; 
-  border: 2px solid #555;
-}
-  
-
-
-#playlist {
-  list-style: none;
-  padding: 0;
-}
-
-#playlist li {
-  margin: 5px 0;
-  cursor: pointer;
-}
-
-#playlist li.active {
-  color: yellow;
-}
-
-
-.bottom-bar{
-  flex-shrink: 0;
-  height:150px;
-  display:flex;
-  flex-direction: column;
-  gap:10px;
-
-}
- 
-  
-
 .container {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     height: 100vh;
+    height: 100dvh;
     padding: 35px;
     gap: 20px;
     box-sizing: border-box;
 }
 
-.video-area { 
-    flex: 1;
+#visualizer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.85;
+}
+
+.video-area {
+    position: relative;
+    z-index: 1;
+    flex: 1 1 0;
     min-height: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 12px;
 }
- 
-.player {
-    width: min(850px, 90%);
-    height: min(480px, 65vh);
+
+.player-row {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
-    justify-content: center; 
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    min-height: 0;
+}
+
+.player {
+    position: relative;
+    z-index: 2;
+    flex: 0 1 850px;
+    width: min(850px, calc(100% - 70px));
+    height: min(420px, calc(100dvh - 390px));
+    display: flex;
+    align-items: center;
+    justify-content: center;
     background: rgba(255, 255, 255, 0.045);
     border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 24px; 
+    border-radius: 24px;
     overflow: hidden;
     backdrop-filter: blur(20px);
-    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+    box-shadow:
+        0 0 25px rgba(60, 170, 230, 0.12),
+        0 15px 50px rgba(0, 0, 0, 0.3);
 }
 
 #videoPlayer {
@@ -80,283 +80,21 @@ video {
     object-fit: contain;
 }
 
-.controls {
-  display:flex;
-  justify-content: center;
-  gap:14px;
-  padding:18px;
-  margin-top: -50px;
-
-}
-.controls button {
-  margin-top: 50px;
-  padding: 12px 22px;
-  border: 1px solid rgba(210, 235, 255, 0.2);
-  border-radius: 14px;
-  background:rgba(210, 230, 245, 0.09);
-  color:#edf7ff;
-  font-size: 14px;
-  cursor:pointer;
-  backdrop-filter: blur(15px);
-  transition: 0.25 ease;
-}
-.controls button:hover {
-  background:rgba(130,220,255,0.3);
-  border-color: rgba(210,240,255,0.55);
-  box-shadow:0 0 18px rgba(120, 195, 255, 0.12);
-  transform:translateY(-2px);
-
-}
-.controls button:active {
-  transform:scale(0.96);
-}
-
-#pickFolder {
-  align-self: center;
-  padding: 11px 20px;
-  border-radius: 12px;  
-  border: 1px solid rgba(210, 235, 255, 0.25);  
-  background: rgba(210, 230, 245, 0.1);
-  color:#edf7ff;
-  font-size: 14px; 
-  cursor:pointer;
-  backdrop-filter: blur(15px);
-  transition: 0.25s ease;
- 
-  margin-top: -70px;
-  margin-bottom:20px;
-}
-#pickFolder:hover {
-  background: rgba(180,220, 255, 0.2);
-  border-color:rgba(210, 240, 255, 0.12);
-  box-shadow: 0 0 18px rgba(120,195,255,0.12);
-  transform: translateY(-2px);
-}
-
-.bottom-bar {
-margin: 0;
-padding: 4px 12px;
-    flex-shrink: 0;
-    height: 190px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    box-sizing: border-box;
-    background: rgba(210, 230, 245, 0.055);
-    border: 1px solid rgba(210, 235, 255, 0.13);
-    border-radius: 20px;
-    backdrop-filter: blur(20px);
-}
-#playlist {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  
-  overflow-x: auto;
-  overflow-y: hidden;
-  list-style: none;
-  padding: 50px;
-  margin: 0;
-  scrollbar-width: thin;
-  scrollbar-color: #7895aa transparent;
-  position: relative;
-  perspective: 900px;
-  transform-style: preserve-3d;
-  overflow-x: hidden;
-  overflow-y: visible;
-}
-#playlist li {
-  flex: 0 0 155px;
-  position: relative;
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
-  height: 135px;
-  display: flex;
-  flex-direction: column;
-  align-items:center;
-  justify-content: flex-start;
-  gap: 7px;
-  padding: 12px;
-  box-sizing: border-box;
-  background: rgba(220, 240, 255, 0.07);
-  border: 1px solid rgba(220, 240, 255, 0.13);
-  border-radius: 14px;
-  color: #dceaf5;
-  font-size: 13px;
-  text-align: center;
-  overflow: hidden;
-  cursor: pointer;
-  transition: 0.25s ease;
-}
-#playlist li:hover {
-  background: rgba(190, 225, 255, 0.15);
-  border-color: rgba(200, 230, 255, 0.4);
-  transform: translateY(-3px);
-}
-#playlist li.active {
-  background: rgba(130, 190, 230, 0.2); 
-  border: 1px solid rgba(190, 225, 255, 0.7);
-  color: white; 
-  box-shadow: 0 0 16px rgba(130, 195, 255, 0.15);
-} 
-.video-thumbnail {
-  width: 100%;
-  height: 100px;
-  object-fit: contain;
-background: rgba(0, 0, 0, 0.2);
-  border-radius: 10px;
-  display: block;
-}
-#playlist li span { 
-  width: 100%;
-  font-size: 12px;
-  white-space: nowrap; 
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-#playlist li {
-  flex-direction: column;
-  flex: 0 0 155px;
-  height: 125px; 
-  gap: 7px;
-}
-
-#playlist li span { 
-  width: 100%;
-  font-size: 11px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-#playlist {
-  position: relative;
-  display: block;
-  flex: 1;
-  width: 100%;
-  min-height: 0;
-  overflow: hidden;
-  perspective: 900px;
-  transform-style: preserve-3d;
-}
-
-#playlist li {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 155px;
-  height: 120px;
-  margin: 0;
-  flex: none;
-  transition: transform 0.45s ease, opacity 0.45s ease;
-  transform-style: preserve-3d;
-}
-.queue {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  flex:1;
-  margin: 0; 
-  min-height: 0;
-
-}
-.queue-button {
-  flex: 0 0 42px;
-  height:42px;
-  border-radius: 42px; 
-  border:1px solid rgba(210,245,255,0.25);
-  background: rgba(210,240,255,0.25);
-  color: #edf7ff;
-  font-size: 20px;
-  cursor: pointer;
-  backdrop-filter: blur(15px);
-  transition: 0.25s ease; 
- 
-} 
-
-.queue-button:hover {
-   background: rgba(180, 220, 255, 0.2);
-    border-color: rgba(210, 240, 255, 0.55);
-    transform: scale(1.08); 
-}
-#playlist {
-    position: relative;
-    display:block;
-    flex: 1;
-    width:0;
-    min-width: 0;
-    height: 125px;
-    padding: 0;
-    margin:0;
-    overflow: hidden;
-    perspective: 900px;
-    transform-style: preserve-3d;
-    perspective: 1100px;
-perspective-origin: 50% 50%;
-}
-/*Figured out double line formatting*/
-#visualizer {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0.7;
-}
-.container {
-    position: relative;
-    z-index: 1;
-}
-.video-area {
-    position: relative;
-    z-index: 1;
-}
-.player-row {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    width: 100%;
-    min-height: 0;
-}
-.player {
-    flex: 0 1 850px;
-    width: min(850px, calc(100% - 70px));
-}
-.volume-control {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    width: 45px;
-    color: #dceaf5;
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-.video-area {
-    position: relative;
-    z-index: 1;
-}
-.bottom-bar {
-    position: relative;
-    z-index: 2;
-}
-
-#pickFolder {
-    position: relative;
-    z-index: 3;
-}
 .volume-control {
     position: relative;
     width: 45px;
     height: 150px;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
+    gap: 12px;
+    color: #dceaf5;
+    font-size: 10px;
+    letter-spacing: 2px;
+    flex-shrink: 0;
 }
+
 .volume-control span {
     color: #a9dcf5;
     font-size: 9px;
@@ -365,15 +103,13 @@ perspective-origin: 50% 50%;
     opacity: 0.8;
 }
 
-
-/* Used AI to help with this slider*/
 #volumeSlider {
     appearance: none;
     -webkit-appearance: none;
     writing-mode: vertical-lr;
     direction: rtl;
     width: 8px;
-    height: 155px;
+    height: 115px;
     background: linear-gradient(
         to bottom,
         #6ea1b1,
@@ -414,38 +150,16 @@ perspective-origin: 50% 50%;
 #volumeSlider:hover {
     box-shadow: 0 0 22px rgba(100, 195, 255, 0.55);
 }
-/*Alright back to my css*/
-/*...*/
-/*Ok so no matter what I do this is being stupid, great.*/
-#visualizer {
-    position:fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0.85;
-}
-.video-area {
-    position: relative;
-    z-index: 1;
-}
-.player-row {
-    position: relative;
-    z-index: 2;
-}
-.player {
-    position: relative;
-    z-index: 2;
-    box-shadow:
-        0 0 25px rgba(60, 170, 230, 0.12),
-      0 15px 50px rgba(0, 0, 0, 0.3);
-}
+
 .video-controls {
+    position: relative;
+    z-index: 3;
     display: flex;
     align-items: center;
     gap: 18px;
-    width: 100%;
+    width: min(850px, 90%);
+    flex: 0 0 auto;
+    margin: 0 auto;
     padding: 12px 16px;
     box-sizing: border-box;
     background: rgba(12, 27, 43, 0.72);
@@ -474,6 +188,7 @@ perspective-origin: 50% 50%;
     appearance: none;
     -webkit-appearance: none;
     flex: 1;
+    width: 100%;
     min-width: 30px;
     height: 5px;
     border-radius: 20px;
@@ -497,6 +212,7 @@ perspective-origin: 50% 50%;
     box-shadow: 0 0 12px #48bfff;
     transition: transform 0.2s ease;
 }
+
 #progressBar::-moz-range-thumb {
     width: 10px;
     height: 10px;
@@ -505,9 +221,11 @@ perspective-origin: 50% 50%;
     border: 2px solid #65caff;
     box-shadow: 0 0 12px #48bfff;
 }
+
 #progressBar:hover::-webkit-slider-thumb {
     transform: scale(1.3);
 }
+
 #shuffleToggle {
     flex-shrink: 0;
     padding: 9px 15px;
@@ -527,4 +245,281 @@ perspective-origin: 50% 50%;
     border-color: rgba(125, 215, 255, 0.65);
     box-shadow: 0 0 16px rgba(65, 180, 255, 0.2);
     transform: translateY(-1px);
+}
+
+.bottom-bar {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex: 0 0 190px;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    height: 190px;
+    min-height: 190px;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    gap: 6px;
+    background: rgba(210, 230, 245, 0.08);
+    border: 1px solid rgba(210, 235, 255, 0.2);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+}
+
+#pickFolder {
+    position: relative;
+    z-index: 6;
+    align-self: center;
+    flex-shrink: 0;
+    padding: 11px 20px;
+    margin: 0;
+    border-radius: 12px;
+    border: 1px solid rgba(210, 235, 255, 0.25);
+    background: rgba(210, 230, 245, 0.1);
+    color: #edf7ff;
+    font-size: 14px;
+    cursor: pointer;
+    backdrop-filter: blur(15px);
+    transition: 0.25s ease;
+}
+
+#pickFolder:hover {
+    background: rgba(180, 220, 255, 0.2);
+    border-color: rgba(210, 240, 255, 0.12);
+    box-shadow: 0 0 18px rgba(120, 195, 255, 0.12);
+    transform: translateY(-2px);
+}
+
+.queue {
+    position: relative;
+    z-index: 6;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 0;
+    margin: 0;
+}
+
+#playlist {
+    position: relative;
+    display: block;
+    flex: 1;
+    width: 0;
+    min-width: 0;
+    height: 110px;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    list-style: none;
+    perspective: 1100px;
+    perspective-origin: 50% 50%;
+    transform-style: preserve-3d;
+    scrollbar-width: thin;
+    scrollbar-color: #7895aa transparent;
+}
+
+#playlist li {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 155px;
+    height: 120px;
+    margin: 0;
+    padding: 12px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 7px;
+    flex: none;
+    background: rgba(220, 240, 255, 0.07);
+    border: 1px solid rgba(220, 240, 255, 0.13);
+    border-radius: 14px;
+    color: #dceaf5;
+    font-size: 13px;
+    text-align: center;
+    overflow: hidden;
+    cursor: pointer;
+    backface-visibility: hidden;
+    transform-style: preserve-3d;
+    transition: transform 0.45s ease, opacity 0.45s ease;
+}
+
+#playlist li:hover {
+    background: rgba(190, 225, 255, 0.15);
+    border-color: rgba(200, 230, 255, 0.4);
+}
+
+#playlist li.active {
+    background: rgba(130, 190, 230, 0.2);
+    border: 1px solid rgba(190, 225, 255, 0.7);
+    color: white;
+    box-shadow: 0 0 16px rgba(130, 195, 255, 0.15);
+}
+
+.video-thumbnail {
+    width: 100%;
+    height: 100px;
+    object-fit: contain;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    display: block;
+}
+
+#playlist li span {
+    width: 100%;
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.queue-button {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(210, 245, 255, 0.25);
+    background: rgba(210, 240, 255, 0.25);
+    color: #edf7ff;
+    font-size: 20px;
+    cursor: pointer;
+    backdrop-filter: blur(15px);
+    transition: 0.25s ease;
+}
+
+.queue-button:hover {
+    background: rgba(180, 220, 255, 0.2);
+    border-color: rgba(210, 240, 255, 0.55);
+    transform: scale(1.08);
+}
+.container {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100vh !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+}
+
+.video-area {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+}
+
+.bottom-bar {
+    display: flex !important;
+    position: relative !important;
+    flex: 0 0 190px !important;
+    width: 100% !important;
+    height: 190px !important;
+    min-height: 190px !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    z-index: 50 !important;
+}
+
+#pickFolder { 
+    display: block !important;
+    position: relative !important;
+    margin: 0 auto !important;
+    flex-shrink: 0 !important;
+    z-index: 51 !important;
+}
+
+.queue {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    visibility: visible !important;
+}
+.bottom-bar {
+    position: fixed !important;
+    left: 35px !important;
+    right: 35px !important;
+    bottom: 20px !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    width: auto !important;
+    height: 190px !important;
+    min-height: 190px !important;
+
+    margin: 0 !important;
+    padding: 10px 12px !important;
+    box-sizing: border-box !important;
+
+    background: rgba(30, 70, 100, 0.8) !important;
+    border: 2px solid #75d9ff !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+    z-index: 999 !important;
+}
+.container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.video-area {
+    flex: 1;
+    min-height: 0;
+}
+
+.bottom-bar {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex: 0 0 145px;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    height: 145px;
+    min-height: 145px;
+    box-sizing: border-box;
+    padding: 12px 18px;
+    gap: 16px;
+    background: rgba(210, 230, 245, 0.08);
+    border: 1px solid rgba(210, 235, 255, 0.2);
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+}
+
+#pickFolder {
+    position: relative;
+    z-index: 6;
+    flex: 0 0 auto;
+    padding: 11px 16px;
+    margin: 0;
+    border-radius: 12px;
+}
+.queue {
+    position: relative;
+    z-index: 6;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto;
+    min-width: 0;
+    height: 125px;
+}
+
+#playlist {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    height: 110px;
+    overflow: hidden;
 }
