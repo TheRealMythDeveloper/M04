@@ -21,14 +21,19 @@
     </div>
 
     <div class="player">
-        <video id="videoPlayer" controls></video>
+        <video id="videoPlayer"></video>
     </div>
+    <div class="video-controls">
+    <div class="progress-container">
+        <span id="currentTime">0:00</span>
+        <input type="range" id="progressBar" min="0" max="100" value="0">
+        <span id="duration">0:00</span>
+    </div>
+
+    <button id="shuffleToggle" onclick="toggleShuffle()">Shuffle: OFF</button>
 </div>
-    <div class="controls">
-      <button onclick="prev()">Prev</button>
-      <button onclick="next()">Next</button>
-      <button id="shuffleToggle" onclick="toggleShuffle()">Shuffle: OFF</button>
-    </div>
+</div>
+    
   </div>
 
   <!-- Bottom Bar now -->  

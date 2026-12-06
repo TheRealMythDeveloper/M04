@@ -287,7 +287,7 @@ if (audioData) {
 const pulse = bass * 100 * volume;
 const movement = mids * 45 * volume;
 const detail = treble * 25 * volume;
-    fluidTime += 0.015 + bass * 0.04;
+    fluidTime += 0.015 + bass * 0.04; 
     visualCtx.beginPath();
 
     for (let i = 0; i <= orbPoints; i++) {
@@ -331,3 +331,31 @@ const detail = treble * 25 * volume;
     visualCtx.shadowBlur = 0;
 }
 drawFerrofluid();
+const progressBar = document.getElementById("progressBar");
+const currentTimeDisplay = document.getElementById("currentTime");
+const durationDisplay = document.getElementById("duration");
+
+function formatTime(seconds) {
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = Math.floor(seconds % 60);
+
+    return `${minutes}:${String(remainingSeconds).padStart(2, "0")}`;
+}
+videoPlayer.addEventListener("loadedmetadata", () => {
+    durationDisplay.textContent = formatTime(videoPlayer.duration);
+});
+videoPlayer.addEventListener("timeupdate", () => {
+    if (!videoPlayer.duration) return;
+
+    progressBar.value =
+        (videoPlayer.currentTime / videoPlayer.duration) * 100;
+
+    currentTimeDisplay.textContent = formatTime(videoPlayer.currentTime);
+});
+
+progressBar.addEventListener("input", () => {
+    if (!videoPlayer.duration) return;
+
+    videoPlayer.currentTime =
+        (progressBar.value / 100) * videoPlayer.duration;
+});
