@@ -50,12 +50,10 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    flex: 1 1 auto;
-min-height: 0;
+    flex: 1 1 0;
+    min-height: 0;
     gap: 20px;
     width: 100%;
-    min-height: 0;
-    
 }
 
 .player {
@@ -63,7 +61,7 @@ min-height: 0;
     z-index: 2;
     flex: 0 1 850px;
     width: min(850px, calc(100% - 70px));
-    height: min(520px, 100%);
+    height: min(420px, calc(100dvh - 300px));
     display: flex;
     align-items: center;
     justify-content: center;
