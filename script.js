@@ -359,3 +359,18 @@ progressBar.addEventListener("input", () => {
     videoPlayer.currentTime =
         (progressBar.value / 100) * videoPlayer.duration;
 });
+
+function togglePlayPause() {
+    if (videoPlayer.paused) {
+  videoPlayer.play();
+  } else {
+    videoPlayer.pause();
+  }
+}
+function updatePlayPauseButton() {
+  const button = document.getElementById("playPauseToggle");
+  button.textContent = videoPlayer.paused ? "Play" : "Pause";
+}
+videoPlayer.addEventListener("play", updatePlayPauseButton);
+videoPlayer.addEventListener("pause", updatePlayPauseButton);
+videoPlayer.addEventListener("ended", updatePlayPauseButton);

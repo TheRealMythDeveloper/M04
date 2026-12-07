@@ -2,17 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>My Video Player</title>
+  <title>M04</title>
 
  <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
-
+<body>         
+ 
 <div class="container">
-
-  <!-- Video Section -->
-  <div class="video-area"> 
+ 
+  <!-- Video Section -->        
+  <div class="video-area">    
     <canvas id="visualizer"></canvas>
   <div class="player-row">
     <div class="volume-control">
@@ -32,7 +32,8 @@
         <span id="duration">0:00</span>
     </div>
 
-    <button id="shuffleToggle" onclick="toggleShuffle()">Shuffle: OFF</button>
+    <button id="playPauseToggle" onclick="togglePlayPause()">Play</button>
+<button id="shuffleToggle" onclick="toggleShuffle()">Shuffle: OFF</button>
 </div>
 </div>
     
@@ -40,7 +41,7 @@
 
   <!-- Bottom Bar now -->  
   <div class="bottom-bar">
-    <button id="pickFolder">Choose Video Folder</button>
+    <button id="pickFolder">Choose Video Folder</button> 
 
     <div class="queue">
         <button class="queue-button" onclick="prev()">❮</button>
