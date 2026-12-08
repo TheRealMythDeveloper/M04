@@ -437,7 +437,3 @@ function refreshPerformanceInfo() {
 setInterval(refreshPerformanceInfo, 1000);
  
          
-   
-     
-     
- 
