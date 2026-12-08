@@ -259,7 +259,6 @@ let fluidTime = 0;
 let orbPoints = 180;
 
 function drawFerrofluid() {
-    requestAnimationFrame(drawFerrofluid);
     const width = window.innerWidth;
     const height = window.innerHeight;
     visualCtx.clearRect(0, 0, width, height);
@@ -330,7 +329,7 @@ const detail = treble * 25 * volume;
     visualCtx.fill(); 
     visualCtx.shadowBlur = 0; 
 }  
-drawFerrofluid();
+
 const progressBar = document.getElementById("progressBar");
 const currentTimeDisplay = document.getElementById("currentTime");
 const durationDisplay = document.getElementById("duration");
@@ -427,13 +426,85 @@ function refreshPerformanceInfo() {
         : "No video";
 
     document.getElementById("playbackStatus").textContent =
-        videoPlayer.paused ? "Paused" : "Playing";
+        videoPlayer.paused ? "Paused" :"Playing";
 
     document.getElementById("visualizerStatus").textContent =
         audioContext && !audioContext.state.includes("closed")
         ? "Active"
         : "Inactive";
 }
-setInterval(refreshPerformanceInfo, 1000);
- 
+ setInterval(refreshPerformanceInfo,1000);
          
+const performanceMode = document.getElementById("performanceMode");
+const visualizerToggle = document.getElementById("visualizerToggle");
+const thumbnailToggle = document.getElementById("thumbnailToggle");
+let visualizerEnabled = true;
+let visualizerFrame = null;
+let lastVisualizerFrame = 0;
+let currentPerformanceMode = "balanced";
+
+function startVisualizer() {
+    if (!visualizerEnabled || visualizerFrame !== null || document.hidden) return;
+
+    visualizerFrame = requestAnimationFrame(drawFerrofluid);}
+
+function stopVisualizer() {
+    if (visualizerFrame !== null) {
+        cancelAnimationFrame(visualizerFrame);
+        visualizerFrame = null;
+    }
+    visualCtx.clearRect(0, 0, visualizer.width, visualizer.height);
+}
+
+function applyPerformanceSettings() {
+    currentPerformanceMode = performanceMode.value;
+    if (currentPerformanceMode ==="potato") {
+        visualizerEnabled = false;
+        visualizerToggle.checked = false;
+        thumbnailToggle.checked = false;
+        orbPoints = 40;
+    }
+    if (currentPerformanceMode === "balanced") {
+        visualizerEnabled = true;
+        visualizerToggle.checked = true;
+        thumbnailToggle.checked = true;
+        orbPoints = 80;
+    }
+    if (currentPerformanceMode === "pretty") {
+        visualizerEnabled = true;
+        visualizerToggle.checked = true;
+        thumbnailToggle.checked = true;
+        orbPoints = 180;
+    }
+    if (visualizerEnabled) {
+        startVisualizer();
+    } else {
+        stopVisualizer();
+    }
+    document.getElementById("visualizerStatus").textContent =
+        visualizerEnabled ? "Active" : "Off";
+
+    renderPlaylist();
+}
+
+performanceMode.addEventListener("change",  applyPerformanceSettings);
+
+visualizerToggle.addEventListener("change", ()=> {
+    visualizerEnabled = visualizerToggle.checked;
+
+    if (visualizerEnabled) {
+        startVisualizer();
+    } else {
+        stopVisualizer();
+  }
+});
+thumbnailToggle.addEventListener("change", renderPlaylist);
+
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+        stopVisualizer();
+    }else {
+       startVisualizer();
+    }
+});
+startVisualizer();
