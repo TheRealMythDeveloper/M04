@@ -10,7 +10,35 @@
 <body>         
  
 <div class="container">
- 
+ <div class="performance-panel">
+    <button id="performanceToggle">Change Performance ▾</button>
+
+    <div id="performanceContent" class="performance-content">
+        <h3>Potato Settings</h3>
+
+     <div class="performance-stat">
+            <span>FPS</span>
+            <strong id="fpsValue">--</strong>
+        </div>
+        <div class="performance-stat">
+            <span>Memory</span>
+            <strong id="memoryValue">Unavailable</strong>
+        </div>
+
+        <div class="performance-stat">
+            <span>Video</span>
+            <strong id="videoResolution">No video</strong>
+        </div>
+        <div class="performance-stat"> 
+            <span>Playback</span>
+            <strong id="playbackStatus">Paused</strong>
+        </div>
+        <div class="performance-stat">
+            <span>Visualizer</span>
+            <strong id="visualizerStatus">Active</strong>
+    </div> 
+    </div>
+</div>
   <!-- Video Section -->        
   <div class="video-area">    
     <canvas id="visualizer"></canvas>

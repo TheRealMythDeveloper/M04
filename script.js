@@ -319,24 +319,24 @@ const detail = treble * 25 * volume;
         centerX,
         centerY,
         radius * 1.2
-    );
+    ); 
     gradient.addColorStop(0, "#b8f2ff");
     gradient.addColorStop(0.25, "#55c5ed");
     gradient.addColorStop(0.65, "#17618c");
-    gradient.addColorStop(1, "#061a35");
-    visualCtx.fillStyle = gradient;
-    visualCtx.shadowColor = "#39bfff";
-    visualCtx.shadowBlur = 45 + pulse;
-    visualCtx.fill();
-    visualCtx.shadowBlur = 0;
-}
+    gradient.addColorStop(1, "#061a35"); 
+    visualCtx.fillStyle = gradient;  
+    visualCtx.shadowColor = "#39bfff"; 
+    visualCtx.shadowBlur = 45 + pulse;  
+    visualCtx.fill(); 
+    visualCtx.shadowBlur = 0; 
+}  
 drawFerrofluid();
 const progressBar = document.getElementById("progressBar");
 const currentTimeDisplay = document.getElementById("currentTime");
 const durationDisplay = document.getElementById("duration");
 
 function formatTime(seconds) {
-    const minutes = Math.floor(seconds / 60);
+    const minutes = Math.floor(seconds / 60); 
     const remainingSeconds = Math.floor(seconds % 60);
 
     return `${minutes}:${String(remainingSeconds).padStart(2, "0")}`;
@@ -362,11 +362,11 @@ progressBar.addEventListener("input", () => {
 
 function togglePlayPause() {
     if (videoPlayer.paused) {
-  videoPlayer.play();
+  videoPlayer.play(); 
   } else {
     videoPlayer.pause();
-  }
-}
+  } 
+} 
 function updatePlayPauseButton() {
   const button = document.getElementById("playPauseToggle");
   button.textContent = videoPlayer.paused ? "Play" : "Pause";
@@ -374,3 +374,70 @@ function updatePlayPauseButton() {
 videoPlayer.addEventListener("play", updatePlayPauseButton);
 videoPlayer.addEventListener("pause", updatePlayPauseButton);
 videoPlayer.addEventListener("ended", updatePlayPauseButton);
+       
+       
+  
+ 
+  
+ 
+ 
+     
+
+ 
+
+const performanceToggle = document.getElementById("performanceToggle");
+const performanceContent = document.getElementById("performanceContent");
+performanceToggle.addEventListener("click", () => {
+    performanceContent.classList.toggle("open");
+    performanceToggle.textContent =
+        performanceContent.classList.contains("open")
+    ? "PERFORMANCE ▴"
+    : "PERFORMANCE ▾";
+});
+
+let lastFrameTime = performance.now();
+let frameCount = 0;
+function updatePerformance() {
+frameCount++;
+
+const now = performance.now();
+
+if (now - lastFrameTime >= 1000) {
+        document.getElementById("fpsValue").textContent =
+            Math.round(frameCount * 1000 / (now - lastFrameTime));
+
+    frameCount = 0;
+    lastFrameTime = now;
+    }
+    requestAnimationFrame(updatePerformance);
+}
+updatePerformance();
+
+function refreshPerformanceInfo() {
+    const memory = performance.memory;
+
+    document.getElementById("memoryValue").textContent =
+        memory
+        ? Math.round(memory.usedJSHeapSize / 1048576) + " MB"
+        : "Unavailable";
+
+    document.getElementById("videoResolution").textContent =
+        videoPlayer.videoWidth
+        ? `${videoPlayer.videoWidth} × ${videoPlayer.videoHeight}`
+        : "No video";
+
+    document.getElementById("playbackStatus").textContent =
+        videoPlayer.paused ? "Paused" : "Playing";
+
+    document.getElementById("visualizerStatus").textContent =
+        audioContext && !audioContext.state.includes("closed")
+        ? "Active"
+        : "Inactive";
+}
+setInterval(refreshPerformanceInfo, 1000);
+ 
+         
+   
+     
+     
+ 
