@@ -438,7 +438,7 @@ height: 100px;
     position: absolute;
     top: 45px;
     right: 0;
-    box-sizing: border-box;
+    box-sizing: border-box; 
 }
 
 
