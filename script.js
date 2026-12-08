@@ -103,15 +103,15 @@ video.addEventListener("error", ()=> resolve(null), {once:true});
 
 async function renderPlaylist() {
   playlist.innerHTML = "";
-const thumbnails = await Promise.all(
-  videoFiles.map(async file => {
-    const embedded = await getEmbeddedThumbnail(file);
-  if (embedded) {
-    return embedded;
-  }
-  return await makeThumbnail(file);
-  })
-); 
+const thumbnails = thumbnailToggle.checked
+    ? await Promise.all(
+        videoFiles.map(async file => {
+            const embedded = await getEmbeddedThumbnail(file);
+            if (embedded) return embedded;
+            return await makeThumbnail(file);
+        })
+    )
+    : videoFiles.map(() => null);
 
   videoFiles.forEach((file, i) => {
     const li = document.createElement("li");
@@ -259,6 +259,20 @@ let fluidTime = 0;
 let orbPoints = 180;
 
 function drawFerrofluid() {
+  if (!visualizerEnabled || document.hidden) {
+    visualizerFrame =null;
+    return;
+}
+const now = performance.now();
+const fpsLimit =
+    currentPerformanceMode === "potato" ? 15 :
+    currentPerformanceMode === "balanced" ? 30 : 60;
+if (now - lastVisualizerFrame < 1000 / fpsLimit) {
+    visualizerFrame = requestAnimationFrame(drawFerrofluid);
+    return;
+}
+
+lastVisualizerFrame = now;
     const width = window.innerWidth;
     const height = window.innerHeight;
     visualCtx.clearRect(0, 0, width, height);
@@ -328,6 +342,7 @@ const detail = treble * 25 * volume;
     visualCtx.shadowBlur = 45 + pulse;  
     visualCtx.fill(); 
     visualCtx.shadowBlur = 0; 
+    visualizerFrame = requestAnimationFrame(drawFerrofluid);
 }  
 
 const progressBar = document.getElementById("progressBar");
