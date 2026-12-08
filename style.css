@@ -12,14 +12,15 @@ body {
 } 
 .container {
     position: relative;
-    z-index: 1; 
+    z-index: 1;
     display: flex;
     flex-direction: column;
     height: 100vh;
     height: 100dvh;
-    padding: 35px;
-    gap: 20px;
+    padding: 20px 35px;
+    gap: 12px;
     box-sizing: border-box;
+    overflow: hidden;
 }
 
 #visualizer {
@@ -34,8 +35,8 @@ body {
 
 .video-area {
     position: relative;
-    z-index: 1;
-    flex: 1 1 0;
+    flex: 1 1 auto;
+    min-height: 0;
     min-height: 0;
     display: flex;
     flex-direction: column;
