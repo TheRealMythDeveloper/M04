@@ -469,3 +469,38 @@ height: 100px;
     font-weight: 600;
 } 
 
+
+/*Running off of reserves. I can't do this css myself.*/
+.performance-setting {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 10px 0;
+    color: #b8d5e8;
+    font-size: 12px;
+}
+
+#performanceMode {
+    width: 115px;
+    padding: 7px;
+    border-radius: 8px;
+    border: 1px solid rgba(130, 205, 255, 0.25);
+    background: #142536;
+    color: #d8f5ff;
+    outline: none;
+}
+
+#visualizerToggle,
+#thumbnailToggle {
+    width: 17px;
+    height: 17px;
+    accent-color: #55bde9;
+    cursor: pointer;
+}
+
+.performance-divider {
+    height: 1px;
+    margin: 10px 0;
+    background: rgba(130, 205, 255, 0.15);
+}
